@@ -1,0 +1,17 @@
+# Simulation dump files and executables
+*.vcd
+*.vvp
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Synthesis netlists and reports (build artifacts)
+synth/riscv_core_netlist.v
+synth/*.dot
+synth/*.json
+
+# OS specific files
+.DS_Store
+Thumbs.db

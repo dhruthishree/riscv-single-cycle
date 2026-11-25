@@ -1,0 +1,22 @@
+# Read all RTL files
+read_verilog ../rtl/alu.v
+read_verilog ../rtl/register_file.v
+read_verilog ../rtl/imm_gen.v
+read_verilog ../rtl/control_unit.v
+read_verilog ../rtl/program_counter.v
+read_verilog ../rtl/riscv_core.v
+
+# Elaborate design hierarchy
+hierarchy -check -top riscv_core
+
+# Generic synthesis passes
+proc; opt; fsm; opt; memory; opt
+
+# Tech mapping to internal generic gates
+techmap; opt
+
+# Print area and cell utilization statistics
+stat
+
+# Write synthesized gate-level netlist
+write_verilog riscv_core_netlist.v
