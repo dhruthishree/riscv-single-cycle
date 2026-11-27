@@ -1,6 +1,5 @@
 # RISC-V Single-Cycle Processor (RV32I) - ASIC Design & Verification
 
-Designed for Meta Silicon / ASIC Hardware Engineering portfolio.
 
 ## 1. Architecture Overview
 This project implements a single-cycle RISC-V processor executing the RV32I base integer instruction set.
@@ -81,12 +80,3 @@ This generates `riscv_core_netlist.v` and outputs standard cell metrics (flip-fl
 
 ---
 
-## 5. Meta Interview Defense: Key Concepts to Know
-
-When interviewing for ASIC / RTL roles at Meta, be ready to answer:
-1. **Critical Path in Single-Cycle Core:**
-   `PC -> Instruction Memory -> Register File Read -> ALU -> Data Memory -> Write-back Mux -> Register File Setup Time`. This is the longest timing path and limits maximum clock frequency ($F_{max}$).
-2. **Why Register `x0` is Hardwired:**
-   RISC-V mandates `x0 = 0`. Our register file enforces this both on combinational read (`rs == 0 ? 0 : registers[rs]`) and by masking writes to address 0.
-3. **Difference between Logical & Arithmetic Shifts:**
-   `SRL` zeroes in the high bits, while `SRA` preserves and extends the sign bit for signed 2's complement numbers.
